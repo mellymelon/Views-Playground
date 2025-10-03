@@ -2,8 +2,12 @@ package com.example.viewsplayground.flowerList
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import androidx.paging.Pager
+import androidx.paging.PagingConfig
+import androidx.paging.cachedIn
 import com.example.viewsplayground.data.Flower
 import com.example.viewsplayground.data.FlowerRepository
+import com.example.viewsplayground.gallery.GalleryPagingSource
 import dagger.hilt.android.lifecycle.HiltViewModel
 import jakarta.inject.Inject
 import kotlinx.coroutines.flow.Flow
@@ -17,6 +21,11 @@ class FlowerListViewModel @Inject internal constructor(private val flowerReposit
     ViewModel() {
     private val _uiState = MutableStateFlow(FlowerListUiState.Success(emptyList()))
     val uiState: StateFlow<FlowerListUiState> = _uiState
+    val flow = Pager(
+        PagingConfig(pageSize = 6, prefetchDistance = 2, initialLoadSize = 6, maxSize = 64)
+    ) {
+        GalleryPagingSource(flowerRepository)
+    }.flow.cachedIn(viewModelScope)
 
     init {
         viewModelScope.launch {

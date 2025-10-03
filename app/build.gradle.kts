@@ -72,4 +72,6 @@ dependencies {
     ksp(libs.hilt.android.compiler)
 
     implementation(libs.androidx.hilt.navigation.fragment)
+
+    implementation(libs.androidx.paging.runtime)
 }

@@ -71,7 +71,20 @@ class AddFlowerFragment : Fragment(R.layout.add_flower_fragment), MenuProvider {
                     id = if (flowerId != null) UUID.fromString(flowerId) else UUID.randomUUID(),
                     name = flowerNameInput.text.toString(),
                     description = flowerDescriptionInput.text.toString(),
-                    image = R.drawable.lily
+                    image = listOf(
+                        R.drawable.rose,
+                        R.drawable.freesia,
+                        R.drawable.lily,
+                        R.drawable.sunflower,
+                        R.drawable.peony,
+                        R.drawable.daisy,
+                        R.drawable.lilac,
+                        R.drawable.marigold,
+                        R.drawable.poppy,
+                        R.drawable.daffodil,
+                        R.drawable.dahlia,
+                        R.drawable.tulip
+                    )[(0..11).random()]
                 )
             )
             findNavController().popBackStack()
